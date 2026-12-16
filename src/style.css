@@ -86,7 +86,8 @@
   --f-body: 'Figtree', "Segoe UI", system-ui, sans-serif;
   --f-mono: 'Fira Code', ui-monospace, Consolas, monospace;
 
-  --cut: 12px;
+  /* The studio's handheld shape: soft corners with one big round bottom-right. */
+  --hand: 8px 8px 28px 8px;
 
   /* Extra theme colors (dark) */
   --blue: #8fb6ff;
@@ -157,7 +158,7 @@ body {
   flex-direction: column;
 }
 
-/* Interstatus Lab Cyberpunk HUD Frame with Cut Corners */
+/* Interstatus Lab Cyberpunk HUD Frame */
 .hud-frame {
   position: relative;
   border: 1px solid var(--line);
@@ -203,15 +204,15 @@ body {
 }
 
 .btn-hud-primary {
-  --b-bg: linear-gradient(135deg, var(--forge-hi), var(--forge));
+  --b-bg: var(--forge);
   --b-bd: transparent;
-  --b-sh: inset 0 1px 0 rgba(255,255,255,0.18);
+  --b-sh: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 0 10px rgba(255,255,255,0.18);
   color: var(--on-forge);
   text-shadow: 0 1px 0 rgba(255,255,255,0.2);
 }
 .btn-hud-primary:hover {
   filter: brightness(1.1);
-  --b-sh: 0 0 14px var(--scry-glow);
+  --b-sh: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 0 16px rgba(255,255,255,0.3);
 }
 
 .btn-hud-ghost {
@@ -228,7 +229,7 @@ body {
 .btn-hud-active {
   --b-bg: var(--panel-hi);
   --b-bd: var(--forge);
-  --b-sh: 0 0 10px var(--scry-glow);
+  --b-sh: inset 0 0 10px var(--scry-glow);
   color: var(--forge);
 }
 
@@ -244,7 +245,7 @@ body {
   top: 0;
   left: 0;
   bottom: 0;
-  background: linear-gradient(90deg, var(--forge-hi), var(--forge));
+  background: var(--forge);
   width: 100%;
 }
 
@@ -388,7 +389,7 @@ body {
   max-width: 34vw;
 }
 .file-badge #active-filename { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dirty-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--forge); box-shadow: 0 0 8px var(--scry-glow); flex-shrink: 0; }
+.dirty-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--forge); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45); flex-shrink: 0; }
 .save-btn { padding: 4px 13px; }
 .phone-menu-btn { display: none; padding: 4px; border-radius: 4px; color: var(--ink); }
 .phone-menu-btn:hover { background: var(--panel-hi); color: var(--forge); }
@@ -505,8 +506,8 @@ body {
   display: flex; align-items: center; justify-content: center;
   background: radial-gradient(circle at 50% 40%, rgba(197,107,255,.22), var(--panel-hi) 70%);
   border: 1px solid var(--line-hot);
-  border-radius: 14px;
-  box-shadow: 0 0 18px var(--scry-glow);
+  border-radius: var(--hand);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 0 18px var(--scry-glow);
   color: var(--forge-hi);
 }
 .tour-tile svg { width: 30px; height: 30px; }
@@ -571,13 +572,9 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible, label:focu
   width: min(460px, 100%);
   max-height: calc(100vh - 32px);
   overflow: auto;
-  background:
-    linear-gradient(to bottom left, transparent 50%, var(--line) 50%, var(--line) calc(50% + 1.2px), transparent calc(50% + 1.2px)) top right / 14px 14px no-repeat border-box,
-    linear-gradient(to top right, transparent 50%, var(--line) 50%, var(--line) calc(50% + 1.2px), transparent calc(50% + 1.2px)) bottom left / 14px 14px no-repeat border-box,
-    var(--panel);
+  background: var(--panel);
   border: 1px solid var(--line);
-  /* cut corners keep their outline: the diagonals above redraw the border the clip removes */
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  border-radius: var(--hand);
   padding: 20px 22px 18px;
   box-shadow: 0 30px 60px var(--shadow);
 }
@@ -591,8 +588,9 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible, label:focu
 .sp-field.sp-check input { flex: none; width: 16px; height: 16px; accent-color: var(--forge); padding: 0; }
 .sp-field small { display: block; margin-top: 4px; font-size: 12px; color: var(--faint, var(--dim)); }
 .el-chip { position: absolute; bottom: 20px; left: 20px; z-index: 15; display: flex; gap: 6px; }
-.el-chip button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--panel); border: 1px solid var(--forge); color: var(--forge-hi); font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 18px var(--shadow); cursor: pointer; }
+.el-chip button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 5px; transform: skewX(-10deg); background: var(--panel); border: 1px solid var(--forge); color: var(--forge-hi); font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 18px var(--shadow); cursor: pointer; }
 .el-chip button:hover, .el-chip button:focus-visible { background: var(--panel-hi); outline: none; }
+.el-chip button > * { transform: skewX(10deg); }
 .el-chip svg { width: 13px; height: 13px; }
 .sp-dialog h2 { font-family: var(--f-display); font-weight: 600; font-size: 19px; margin: 0 0 8px; color: var(--ink); letter-spacing: .02em; }
 .sp-dialog .sp-body { color: var(--dim); font-size: 14px; line-height: 1.6; }
